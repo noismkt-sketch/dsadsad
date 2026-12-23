@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>สุขภาพดีเริ่มที่ตัวเรา | หน้าแรก</title>
+<link rel="preload" as="image" href="art.png">
+<style>
+#intro{position:fixed;inset:0;z-index:1000;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:0;background:radial-gradient(ellipse at 50% 43%,#fff 5%,#e0fff5 50%,#bfefe9 100%);color:#103951;text-align:center;transition:opacity .4s,transform .4s}
+#intro[open]{display:grid;place-items:center}
+#intro::backdrop{background:none}
+#intro.leaving{opacity:0;transform:scale(1.05);pointer-events:none}
+#intro .intro-art{display:block;width:min(75vw,335px,44vh);margin:auto;overflow:visible}
+#intro .beat{transform-origin:160px 120px;animation:lub 1.1s ease-in-out infinite;filter:drop-shadow(0 12px 10px #00897442)}
+#intro .trace{stroke-dasharray:340;animation:pulseLine 1.4s ease-in-out infinite}
+#intro .orbit{transform-origin:160px 120px;animation:spinIntro 12s linear infinite}
+#intro .intro-title{font:700 clamp(24px,5.6vw,40px)/1.45 Kanit,Tahoma,sans-serif;letter-spacing:-.5px;text-shadow:0 3px white;margin:0}
+#intro .intro-title span{color:#009b7e}
+#intro .intro-label{color:#346476;font:16px/2 Kanit,Tahoma,sans-serif}
+#intro button{background:#ffffffbf;border:1px solid #9cdbce;color:#086451;margin-top:24px;padding:7px 22px;font:16px Kanit,Tahoma,sans-serif;border-radius:30px;cursor:pointer}
+#intro button:focus-visible{outline:2px solid #00a989;outline-offset:3px}#intro button:hover{background:white}
+@keyframes lub{0%,45%,100%{transform:scale(1)}12%,33%{transform:scale(1.09)}22%{transform:scale(1.02)}}
+@keyframes pulseLine{0%{stroke-dashoffset:340}60%,100%{stroke-dashoffset:0}}
+@keyframes spinIntro{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#intro[open]{display:none}}
+</style>
+</head>
+<body data-page="0">
+<dialog id="intro" aria-label="กำลังเปิดหน้าแรก">
+<div>
+<svg class="intro-art" viewBox="0 0 320 240" aria-hidden="true">
+<defs>
+<linearGradient id="jade" x2=".35" y2="1"><stop stop-color="#60f3c7"/><stop offset=".52" stop-color="#00bf98"/><stop offset="1" stop-color="#00816f"/></linearGradient>
+<path id="heart" d="M160 190C135 171 78 135 84 93C89 52 136 48 160 78C183 48 231 52 236 93C242 135 185 171 160 190Z"/>
+</defs>
+<circle cx="160" cy="120" r="100" fill="#ffffff88" stroke="white" stroke-width="3"/>
+<g class="orbit"><circle cx="160" cy="120" r="113" fill="none" stroke="#68d7bb" stroke-dasharray="2 10" stroke-width="2"/>
+<circle cx="47" cy="120" r="7" fill="#14caa4"/><circle cx="257" cy="62" r="9" fill="#ffb844"/><circle cx="211" cy="221" r="5" fill="#ff8877"/></g>
+<path fill="#ffbe34" d="M62 21Q64 40 81 41Q64 43 62 61Q60 43 43 41Q60 39 62 21M265 148Q267 162 280 163Q267 165 265 178Q263 165 250 163Q263 162 265 148"/>
+<g class="beat"><use href="#heart" y="6" fill="#007c69"/><use href="#heart" fill="url(#jade)"/>
+<path d="M98 93Q106 68 130 72" fill="none" stroke="#ffffffaa" stroke-width="8" stroke-linecap="round"/>
+<path class="trace" d="M103 119H136L146 98L161 145L174 111L181 119H217" stroke="white" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>
+<div class="intro-title">สุขภาพดี<span>เริ่มที่ตัวเรา</span></div>
+<div class="intro-label" role="status">กำลังเตรียมหน้าแรก…</div>
+<button type="button">ข้ามเลย　→</button>
+</div>
+</dialog>
+<script>
+const splash=document.getElementById('intro')
+const startIntro=performance.now()
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches && !location.hash && splash.showModal){
+  splash.showModal()
+  const dismiss=()=>{
+    if(!splash.open || splash.classList.contains('leaving'))return
+    splash.classList.add('leaving')
+    setTimeout(()=>{splash.close();splash.remove()},410)
+  }
+  splash.querySelector('button').onclick=dismiss
+  setTimeout(dismiss,3200)
+  addEventListener('load',()=>setTimeout(dismiss,Math.max(0,1500-performance.now()+startIntro)),{once:true})
+  addEventListener('pagehide',()=>splash.close(),{once:true})
+}else splash.remove()
+</script>
+<link rel="stylesheet" href="style.css">
+<div id="home-content"></div>
+<script src="app.js"></script>
+<script src='search.js'></script><script src='qr.js'></script><script src='studio.js'></script></body></html>
+
+
